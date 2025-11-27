@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitetura: História e Inovação</title>
+    <!-- Carrega o Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de fonte global e transições suaves */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 50%;
+            height: 4px;
+            background-color: #3b82f6; /* Blue-500 */
+            border-radius: 9999px;
+        }
+        /* Custom styles for image placeholder */
+        .placeholder-image {
+            background-color: #e5e7eb; /* Gray-200 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b5563; /* Gray-600 */
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 600; /* font-semibold */
+            border-radius: 0.75rem; /* rounded-xl */
+            height: 300px; /* fixed height for demonstration */
+            text-align: center;
+            border: 2px dashed #9ca3af; /* Gray-400 */
+            transition: transform 0.3s ease;
+        }
+        .placeholder-image:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#1e40af', // Blue-800
+                        'secondary': '#f97316', // Orange-600
+                        'background': '#f8fafc', // Slate-50
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-gray-800">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Branding -->
+                <a href="#" class="flex-shrink-0 flex items-center">
+                    <svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                    </svg>
+                    <span class="ml-3 text-xl font-extrabold text-gray-900">ARCH<span class="text-primary">DEV</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#historia" class="text-gray-600 hover:text-primary transition duration-150 ease-in-out font-medium">História</a>
+                    <a href="#epocas" class="text-gray-600 hover:text-primary transition duration-150 ease-in-out font-medium">Épocas</a>
+                    <a href="#contemporanea" class="text-gray-600 hover:text-primary transition duration-150 ease-in-out font-medium">Contemporânea</a>
+                    <a href="#futuro" class="text-gray-600 hover:text-primary transition duration-150 ease-in-out font-medium">Futuro</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-button" class="md:hidden p-2 rounded-md text-gray-500 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary" aria-expanded="false">
+                    <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#historia" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-primary transition duration-150">História</a>
+                <a href="#epocas" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-primary transition duration-150">Épocas</a>
+                <a href="#contemporanea" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-primary transition duration-150">Contemporânea</a>
+                <a href="#futuro" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-primary transition duration-150">Futuro</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="py-16 sm:py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <p class="text-base text-secondary font-semibold tracking-wide uppercase">A Arte de Construir o Mundo</p>
+                <h1 class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Arquitetura: Da Antiguidade à Era Digital
+                </h1>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    Exploramos as fundações históricas, os grandes movimentos e as inovações tecnológicas que moldam o desenvolvimento da arquitetura no século XXI.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- History Section -->
+    <section id="historia" class="bg-white py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 section-title">O Que é Arquitetura?</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="mt-4 text-lg text-gray-600 leading-relaxed">
+                        A arquitetura é muito mais do que apenas a construção de edifícios. É a arte e a ciência de projetar e construir estruturas que refletem a cultura, a tecnologia e as necessidades sociais de uma época. 
+                        Desde as primeiras cabanas até os arranha-céus futuristas, a arquitetura tem sido um espelho da civilização humana.
+                    </p>
+                    <p class="mt-4 text-lg text-gray-600 leading-relaxed">
+                        O desenvolvimento arquitetônico é impulsionado por três pilares essenciais, conforme definido pelo arquiteto romano Vitrúvio: **Firmitas** (Durabilidade), **Utilitas** (Utilidade) e **Venustas** (Beleza). Cada período histórico reinterpreta esses pilares com novos materiais e estilos.
+                    </p>
+                </div>
+                <!-- Image Placeholder -->
+                <div class="flex justify-center">
+                    <div class="placeholder-image w-full max-w-md">
+                        Representação dos Pilares de Vitrúvio 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Epochs Section -->
+    <section id="epocas" class="py-12 sm:py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 section-title">Grandes Épocas e Estilos</h2>
+                <p class="mt-4 text-xl text-gray-500 lg:mx-auto">
+                    Uma jornada pelos movimentos que definiram o ambiente construído.
+                </p>
+            </div>
+
+            <div class="space-y-16">
+                <!-- 1. Arquitetura Clássica -->
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-[1.01]">
+                    <h3 class="text-2xl font-semibold text-primary mb-4">1. Clássica e Antiga</h3>
+                    <div class="grid md:grid-cols-3 gap-8 items-start">
+                        <div class="col-span-2">
+                            <p class="text-gray-700 leading-relaxed">
+                                Focada na simetria, proporção e ordem (Grécia e Roma). É o berço dos sistemas de colunas (Dórico, Jônico, Coríntio) e da monumentalidade, influenciando o design por milênios.
+                            </p>
+                            <ul class="list-disc list-inside mt-4 space-y-1 text-gray-600">
+                                <li><strong>Materiais:</strong> Mármore, calcário.</li>
+                                <li><strong>Exemplo:</strong> Partenon, Panteão.</li>
+                            </ul>
+                        </div>
+                        <div class="placeholder-image">
+                            Arco Romano [Image of Roman Arch]
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Arquitetura Gótica e Renascimento -->
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-[1.01]">
+                    <h3 class="text-2xl font-semibold text-primary mb-4">2. Gótico e Renascimento</h3>
+                    <div class="grid md:grid-cols-3 gap-8 items-start">
+                        <div class="placeholder-image order-last md:order-first">
+                            Catedral Gótica [Image of a Gothic Cathedral]
+                        </div>
+                        <div class="col-span-2">
+                            <p class="text-gray-700 leading-relaxed">
+                                O Gótico (séc. XII-XVI) introduziu abóbadas de nervuras e arcobotantes, permitindo altura e luz dramáticas. O Renascimento (séc. XV-XVI) resgatou a racionalidade e o humanismo clássico.
+                            </p>
+                            <ul class="list-disc list-inside mt-4 space-y-1 text-gray-600">
+                                <li><strong>Inovação Gótica:</strong> Arcobotante.</li>
+                                <li><strong>Foco Renascentista:</strong> Geometria perfeita.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Arquitetura Moderna (Século XX) -->
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-[1.01]">
+                    <h3 class="text-2xl font-semibold text-primary mb-4">3. Modernismo</h3>
+                    <div class="grid md:grid-cols-3 gap-8 items-start">
+                        <div class="col-span-2">
+                            <p class="text-gray-700 leading-relaxed">
+                                Uma rejeição ao excesso ornamental, buscando funcionalidade e a verdade dos materiais. O aço, o concreto armado e o vidro permitiram a criação de formas livres e plantas abertas (ex: Le Corbusier, Mies van der Rohe).
+                            </p>
+                            <ul class="list-disc list-inside mt-4 space-y-1 text-gray-600">
+                                <li><strong>Materiais-chave:</strong> Concreto armado e vidro.</li>
+                                <li><strong>Princípio:</strong> "A forma segue a função."</li>
+                            </ul>
+                        </div>
+                        <div class="placeholder-image">
+                            Casa Modernista 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contemporary Development Section -->
+    <section id="contemporanea" class="py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 section-title">Desenvolvimentos Contemporâneos</h2>
+                <p class="mt-4 text-xl text-gray-500 lg:mx-auto">
+                    Tecnologia e sustentabilidade redefinem a prática.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10 mt-10">
+                <!-- Card 1: Sustentabilidade -->
+                <div class="bg-white p-6 rounded-xl shadow-xl border-t-4 border-green-500">
+                    <h3 class="text-xl font-bold text-green-700 mb-3 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        Arquitetura Sustentável
+                    </h3>
+                    <p class="text-gray-600">
+                        O foco na eficiência energética, uso de materiais reciclados, telhados verdes e certificações (como LEED) para minimizar o impacto ambiental das construções.
+                    </p>
+                    <a href="#" class="mt-4 inline-block text-primary hover:text-secondary font-semibold text-sm">Saiba mais &rarr;</a>
+                </div>
+
+                <!-- Card 2: BIM -->
+                <div class="bg-white p-6 rounded-xl shadow-xl border-t-4 border-blue-500">
+                    <h3 class="text-xl font-bold text-blue-700 mb-3 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14"/></svg>
+                        Modelagem BIM
+                    </h3>
+                    <p class="text-gray-600">
+                        Building Information Modeling (BIM) é a criação de modelos digitais inteligentes que contêm dados sobre o ciclo de vida do edifício, otimizando o design e a gestão.
+                    </p>
+                    <a href="#" class="mt-4 inline-block text-primary hover:text-secondary font-semibold text-sm">Ver aplicações &rarr;</a>
+                </div>
+
+                <!-- Card 3: Design Paramétrico -->
+                <div class="bg-white p-6 rounded-xl shadow-xl border-t-4 border-secondary">
+                    <h3 class="text-xl font-bold text-orange-700 mb-3 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6m-6 0h-2M15 5a4 4 0 110 0" /></svg>
+                        Design Paramétrico
+                    </h3>
+                    <p class="text-gray-600">
+                        Uso de algoritmos e softwares para gerar formas arquitetônicas complexas e orgânicas, baseadas em regras e parâmetros variáveis.
+                    </p>
+                    <a href="#" class="mt-4 inline-block text-primary hover:text-secondary font-semibold text-sm">Explorar formas &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Section -->
+    <section id="futuro" class="bg-primary text-white py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-4">O Futuro da Construção</h2>
+            <p class="text-xl mb-8 opacity-90 max-w-3xl mx-auto">
+                A próxima fronteira da arquitetura reside na fusão de inteligência artificial, materiais auto-regenerativos e a impressão 3D em larga escala. Veremos cidades cada vez mais inteligentes e adaptáveis.
+            </p>
+            <a href="#" class="inline-block bg-secondary text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-orange-700 transition duration-300 transform hover:scale-105">
+                Conheça os Arquitetos de Amanhã
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; 2025 ArchDev. Todos os direitos reservados. | Desenvolvido com HTML, CSS (Tailwind) e JavaScript.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Lógica do Menu Mobile
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuButton.addEventListener('click', () => {
+                const isExpanded = menuButton.getAttribute('aria-expanded') === 'true' || false;
+                menuButton.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Fechar o menu ao clicar em um link (apenas no mobile)
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuButton.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // Smooth Scroll para todas as âncoras internas
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
